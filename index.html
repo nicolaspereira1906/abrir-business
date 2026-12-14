@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Abrir no WhatsApp Business</title>
+<style>
+  body { font: 17px/1.4 -apple-system, sans-serif; margin: 0; padding: 32px 20px; text-align: center; }
+  a { display: block; margin: 16px auto; max-width: 320px; padding: 14px; border-radius: 12px; }
+  #business { background: #1f5c45; color: #fff; text-decoration: none; font-weight: 600; }
+</style>
+</head>
+<body>
+<p id="aviso">Abrindo o WhatsApp Business…</p>
+<a id="business" hidden>Abrir no WhatsApp Business</a>
+<a id="comum" hidden>Abrir no WhatsApp comum</a>
+<script>
+// Os dados vêm depois do "#": o navegador não envia essa parte ao servidor.
+function links(hash) {
+  const q = new URLSearchParams(hash.replace(/^#/, ''));
+  const phone = q.get('p') || '';
+  if (!/^\d{10,15}$/.test(phone)) return null;
+  const text = q.get('t'), extra = text ? '&text=' + encodeURIComponent(text) : '';
+  return { business: 'whatsapp-smb://send?phone=' + phone + extra, comum: 'https://wa.me/' + phone + (text ? '?text=' + encodeURIComponent(text) : '') };
+}
+const l = links(location.hash);
+if (l) {
+  for (const id of ['business', 'comum']) { const a = document.getElementById(id); a.href = l[id]; a.hidden = false; }
+  location.href = l.business;
+} else document.getElementById('aviso').textContent = 'Link sem telefone válido.';
+</script>
+</body>
+</html>
