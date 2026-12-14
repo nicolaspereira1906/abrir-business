@@ -16,7 +16,6 @@
 <body>
 <p id="aviso">Abrindo o WhatsApp Business…</p>
 <a id="business" hidden>Abrir no WhatsApp Business</a>
-<a id="comum" hidden>Abrir no WhatsApp comum</a>
 <script>
 // Os dados vêm depois do "#": o navegador não envia essa parte ao servidor.
 function links(hash) {
@@ -24,12 +23,12 @@ function links(hash) {
   const phone = q.get('p') || '';
   if (!/^\d{10,15}$/.test(phone)) return null;
   const text = q.get('t'), extra = text ? '&text=' + encodeURIComponent(text) : '';
-  return { business: 'whatsapp-smb://send?phone=' + phone + extra, comum: 'https://wa.me/' + phone + (text ? '?text=' + encodeURIComponent(text) : '') };
+  return 'whatsapp-smb://send?phone=' + phone + extra;
 }
 const l = links(location.hash);
 if (l) {
-  for (const id of ['business', 'comum']) { const a = document.getElementById(id); a.href = l[id]; a.hidden = false; }
-  location.href = l.business;
+  const a = document.getElementById('business'); a.href = l; a.hidden = false;
+  location.href = l;
 } else document.getElementById('aviso').textContent = 'Link sem telefone válido.';
 </script>
 </body>
